@@ -14,8 +14,14 @@ export default function Home() {
       <BackgroundAnimation />
       <div className="relative flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 overflow-x-hidden">
         
-        <header className="w-full max-w-5xl mx-auto flex justify-end items-center py-4 z-10">
-          {/* Placeholder for wallet connection */}
+        <header className="w-full max-w-5xl mx-auto flex justify-between items-center py-4 z-10">
+          <Image
+            src="/SWIF Logo.png"
+            alt="SWIF Logo"
+            width={64}
+            height={64}
+            className="h-16 w-16"
+          />
           <Button>
             Connect Wallet
           </Button>
