@@ -11,11 +11,12 @@ interface Emoji {
   size: number;
   landed: boolean;
   rotation: number;
+  opacity: number;
 }
 
-const MAX_EMOJIS = 200;
-const EMOJI_GENERATION_INTERVAL = 100; // ms
-const COLLISION_RADIUS_VW = 2.0; // vw, smaller radius for more precise stacking
+const MAX_EMOJIS = 50; 
+const EMOJI_GENERATION_INTERVAL = 500;
+const PILE_TOP_VH = 65; // Estimated top of the money pile in vh units
 
 export function BackgroundAnimation() {
   const [emojis, setEmojis] = useState<Emoji[]>([]);
@@ -23,30 +24,25 @@ export function BackgroundAnimation() {
 
   const addEmoji = useCallback(() => {
     setEmojis(prevEmojis => {
-      // Clean up old emojis if we hit the cap
       if (prevEmojis.length >= MAX_EMOJIS) {
-        // Find the oldest one (first in the array) and remove it.
-        // This prevents the pile from growing indefinitely and causing performance issues.
-         const newEmojis = prevEmojis.slice(1);
-         return newEmojis;
+        return prevEmojis;
       }
 
-      // Most icons fall in the center, but some spread to the sides.
-      const xPosition = 50 + (Math.random() - 0.5) * (Math.random() * 80);
+      const xPosition = 40 + Math.random() * 20;
 
       const newEmoji: Emoji = {
         id: Date.now() + Math.random(),
         x: xPosition,
-        y: -10, // Start from top
-        speed: 0.1 + Math.random() * 0.2, // Slightly varied speed
-        size: 1.5 + Math.random() * 1.5, // rem
+        y: -10,
+        speed: 0.1 + Math.random() * 0.1,
+        size: 1.5 + Math.random() * 1.5,
         landed: false,
-        rotation: Math.random() * 60 - 30, // Random rotation when landed
+        rotation: Math.random() * 40 - 20,
+        opacity: 0, 
       };
       return [...prevEmojis, newEmoji];
     });
   }, []);
-
 
   useEffect(() => {
     const intervalId = setInterval(addEmoji, EMOJI_GENERATION_INTERVAL);
@@ -55,43 +51,22 @@ export function BackgroundAnimation() {
 
   useEffect(() => {
     const animate = () => {
-      setEmojis(prevEmojis => {
-        const landedEmojis = prevEmojis.filter(e => e.landed);
-        const windowHeight = window.innerHeight;
-
-        return prevEmojis.map(emoji => {
+      setEmojis(prevEmojis => 
+        prevEmojis.map(emoji => {
           if (emoji.landed) {
             return emoji;
           }
 
           let newY = emoji.y + emoji.speed;
+          let newOpacity = Math.min(1, emoji.opacity + 0.05);
 
-          const emojiHeightPx = emoji.size * 16;
-          // Floor position in vh units, accounting for emoji size
-          const floorPositionVh = 100 - (emojiHeightPx / windowHeight * 100);
-
-          let landingSurfaceVh = floorPositionVh;
-
-          // Find the highest landed emoji directly below the current one
-          const landedBelow = landedEmojis
-            .filter(landedEmoji => Math.abs(landedEmoji.x - emoji.x) < COLLISION_RADIUS_VW)
-            .sort((a, b) => a.y - b.y); // Sort to find the one with the smallest y (highest on screen)
-
-          if (landedBelow.length > 0) {
-            const topLandedEmoji = landedBelow[0];
-            const topLandedEmojiHeightVh = (topLandedEmoji.size * 16) / windowHeight * 100;
-            // The new surface is the top of the landed emoji.
-            landingSurfaceVh = topLandedEmoji.y - topLandedEmojiHeightVh * 0.5;
+          if (newY >= PILE_TOP_VH + Math.random() * 10) {
+            return { ...emoji, y: newY, landed: true, opacity: newOpacity };
           }
-
-          // If the new position is at or below the landing surface, mark as landed
-          if (newY >= landingSurfaceVh) {
-            return { ...emoji, y: landingSurfaceVh, landed: true };
-          }
-
-          return { ...emoji, y: newY };
-        });
-      });
+          
+          return { ...emoji, y: newY, opacity: newOpacity };
+        }).filter(e => e.y < 110) // Clean up emojis that have fallen off screen
+      );
       animationFrameId.current = requestAnimationFrame(animate);
     };
 
@@ -107,7 +82,7 @@ export function BackgroundAnimation() {
 
   return (
     <div
-      className="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden"
+      className="fixed top-0 left-0 w-full h-full -z-0 overflow-hidden"
       aria-hidden="true"
     >
       {emojis.map(emoji => (
@@ -120,7 +95,8 @@ export function BackgroundAnimation() {
             fontSize: `${emoji.size}rem`,
             userSelect: 'none',
             transform: `translate(-50%, -50%) rotate(${emoji.landed ? emoji.rotation : 0}deg)`,
-            transition: 'transform 0.5s ease-out',
+            transition: 'transform 0.5s ease-out, opacity 0.5s ease-in',
+            opacity: emoji.opacity,
           }}
         >
           💵

@@ -6,20 +6,34 @@ import { MemeGenerator } from "@/components/meme-generator";
 import { BackgroundAnimation } from "@/components/background-animation";
 import { Twitter, Send } from "lucide-react";
 import Link from 'next/link';
+import Image from "next/image";
 
 export default function Home() {
   return (
     <>
       <BackgroundAnimation />
-      <div className="flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 overflow-x-hidden">
-        <header className="w-full max-w-5xl mx-auto flex justify-between items-center py-4">
+      <div className="relative flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 overflow-x-hidden">
+        
+        <div className="absolute bottom-0 left-0 w-full h-1/3 md:h-1/2 -z-10">
+          <Image
+            src="https://placehold.co/1200x400.png"
+            data-ai-hint="money pile"
+            alt="Pile of money"
+            layout="fill"
+            objectFit="cover"
+            objectPosition="bottom"
+            className="opacity-50"
+          />
+        </div>
+        
+        <header className="w-full max-w-5xl mx-auto flex justify-between items-center py-4 z-10">
           <Logo className="h-16 w-16" />
           <Button>
             Connect Wallet
           </Button>
         </header>
 
-        <main className="flex-grow w-full flex flex-col items-center justify-center gap-12 md:gap-16 lg:gap-20 text-center py-12">
+        <main className="flex-grow w-full flex flex-col items-center justify-center gap-12 md:gap-16 lg:gap-20 text-center py-12 z-10">
           
           <section id="mission" className="w-full max-w-2xl flex flex-col items-center gap-4">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent animate-gradient-x">
@@ -73,7 +87,7 @@ export default function Home() {
 
         </main>
         
-        <footer className="w-full max-w-5xl mx-auto text-center py-6 text-foreground/60">
+        <footer className="w-full max-w-5xl mx-auto text-center py-6 text-foreground/60 z-10">
           <p>&copy; {new Date().getFullYear()} SWIF. All rights reserved.</p>
         </footer>
       </div>
