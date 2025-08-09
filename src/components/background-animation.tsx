@@ -58,11 +58,12 @@ export function BackgroundAnimation() {
 
   useEffect(() => {
     let animationFrameId: number;
-    const landedEmojis = emojis.filter(e => e.landed);
 
     const animate = () => {
-      setEmojis(prevEmojis => 
-        prevEmojis.map(emoji => {
+      setEmojis(prevEmojis => {
+        const landedEmojis = prevEmojis.filter(e => e.landed);
+
+        return prevEmojis.map(emoji => {
           if (emoji.landed) {
             return emoji;
           }
@@ -71,27 +72,31 @@ export function BackgroundAnimation() {
           
           const emojiHeightRem = emoji.size;
           const emojiHeightPx = emojiHeightRem * 16;
+          // The floor position in vh units, taking the emoji's own height into account
           const floorPositionVh = 100 - (emojiHeightPx / window.innerHeight * 100);
 
-          // Check for collision with landed emojis
+          // Check for collision with landed emojis directly below
           const landedBelow = landedEmojis
             .filter(landedEmoji => Math.abs(landedEmoji.x - emoji.x) < COLLISION_RADIUS_VW)
-            .sort((a, b) => b.y - a.y); // Get the highest one
+            .sort((a, b) => b.y - a.y); // Sort to get the highest one first
 
           let landingSurfaceVh = floorPositionVh;
           if (landedBelow.length > 0) {
             const topLandedEmoji = landedBelow[0];
-            const topLandedEmojiHeightVh = (topLandedEmoji.size * 16) / window.innerHeight * 100;
-            landingSurfaceVh = topLandedEmoji.y - topLandedEmojiHeightVh * 0.5; // Land on top of the existing pile
+            // The surface is the top of the emoji below.
+            // Since y is the top of the emoji, this is simply its y coordinate.
+             const topLandedEmojiHeightVh = (topLandedEmoji.size * 16) / window.innerHeight * 100;
+             landingSurfaceVh = topLandedEmoji.y - topLandedEmojiHeightVh / 2;
           }
 
+          // If the new position is at or below the landing surface, mark it as landed
           if (newY >= landingSurfaceVh) {
             return { ...emoji, y: landingSurfaceVh, landed: true };
           }
 
           return { ...emoji, y: newY };
-        })
-      );
+        });
+      });
       animationFrameId = requestAnimationFrame(animate);
     };
 
@@ -100,7 +105,7 @@ export function BackgroundAnimation() {
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, [emojis]);
+  }, []);
 
 
   return (
@@ -119,7 +124,7 @@ export function BackgroundAnimation() {
             userSelect: 'none',
             opacity: 0.9,
             transform: `translate(-50%, -50%) ${emoji.landed ? `rotate(${emoji.rotation}deg)` : 'rotate(0deg)'}`,
-            transition: 'transform 0.5s ease-out',
+            transition: 'transform 0.5s ease-out, top 0.1s linear',
             willChange: 'transform, top',
           }}
         >
