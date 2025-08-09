@@ -54,7 +54,6 @@ export function MemeGenerator() {
   const shareOnX = async () => {
     if (!result?.memeImage) return;
     
-    // 1. Copy image to clipboard
     try {
       const response = await fetch(result.memeImage);
       const blob = await response.blob();
@@ -74,10 +73,9 @@ export function MemeGenerator() {
         title: "Copy Failed",
         description: "Couldn't copy image. Please use the download button instead.",
       });
-      return; // Stop if copy fails
+      return; 
     }
 
-    // 2. Open Twitter with pre-filled text
     const text = encodeURIComponent(result.memeText + " #DeFi #Crypto #ToTheMoon #SWIF #Solana #MemeCoin $SWIF");
     const url = `https://twitter.com/intent/tweet?text=${text}`;
     window.open(url, '_blank');
@@ -162,7 +160,7 @@ export function MemeGenerator() {
                     </Button>
                     <Button onClick={downloadImage} variant="outline" className="w-full">
                         <Download className="mr-2 h-4 w-4" />
-                        Download as Fallback
+                        Download Image
                     </Button>
                 </CardFooter>
             </Card>

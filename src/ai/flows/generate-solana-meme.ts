@@ -37,10 +37,11 @@ const memeGenerationPrompt = ai.definePrompt({
     input: { schema: GenerateSolanaMemeInputSchema },
     output: { schema: memeIdeaSchema },
     prompt: `
-      You are a creative assistant that generates meme text and a highly detailed image prompt.
-      The meme must be about the provided topic and should be suitable for sharing on X (Twitter).
+      You are a creative assistant that generates meme text and a highly detailed image prompt for the Solana token SWIF.
+      The meme must be about the provided topic, promote the SWIF token, and should be suitable for sharing on X (Twitter).
+      The tone should be humorous, unapologetic, and resonate with the crypto community.
       Crucially, the main character of the meme MUST ALWAYS be the SWIF mascot: a smiling poop emoji 💩 wearing cool black sunglasses 🕶️ and a blue and orange beanie.
-      Integrate this mascot into the user's topic in a funny and clever way.
+      Integrate this mascot into the user's topic in a funny and clever way that promotes SWIF.
 
       Topic: {{{topic}}}
 
