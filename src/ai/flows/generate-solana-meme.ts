@@ -27,10 +27,15 @@ export async function generateSolanaMeme(input: GenerateSolanaMemeInput): Promis
   return generateSolanaMemeFlow(input);
 }
 
+const memeIdeaSchema = z.object({
+    memeText: z.string().describe('The text for the meme.'),
+    imagePrompt: z.string().describe('A detailed prompt for an image generation model to create a visual for the meme.'),
+});
+
 const memeGenerationPrompt = ai.definePrompt({
     name: 'memeGenerationPrompt',
     input: { schema: GenerateSolanaMemeInputSchema },
-    output: { schema: GenerateSolanaMemeOutputSchema },
+    output: { schema: memeIdeaSchema },
     prompt: `
       You are a creative assistant that generates meme text and a highly detailed image prompt for a meme.
       The meme should be about Solana and the topic provided. It should incorporate the SWIF icon (a blue beanie-wearing dog).
@@ -56,11 +61,15 @@ const generateSolanaMemeFlow = ai.defineFlow(
 
     const { media } = await ai.generate({
         model: 'googleai/gemini-2.0-flash-preview-image-generation',
-        prompt: memeIdeaOutput.memeImage,
+        prompt: memeIdeaOutput.imagePrompt,
         config: {
           responseModalities: ['TEXT', 'IMAGE'],
         },
     });
+
+    if (!media) {
+      throw new Error('Image generation failed to return media.');
+    }
 
     return {
       memeText: memeIdeaOutput.memeText,
