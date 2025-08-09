@@ -27,19 +27,22 @@ export async function generateSolanaMeme(input: GenerateSolanaMemeInput): Promis
   return generateSolanaMemeFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateSolanaMemePrompt',
-  input: {schema: GenerateSolanaMemeInputSchema},
-  output: {schema: GenerateSolanaMemeOutputSchema},
-  prompt: `You are a meme generator specializing in creating humorous and engaging content about Solana.
+const memeGenerationPrompt = ai.definePrompt({
+    name: 'memeGenerationPrompt',
+    input: { schema: GenerateSolanaMemeInputSchema },
+    output: { schema: GenerateSolanaMemeOutputSchema },
+    prompt: `
+      You are a creative assistant that generates meme text and a highly detailed image prompt for a meme.
+      The meme should be about Solana and the topic provided. It should incorporate the SWIF icon (a blue beanie-wearing dog).
+      The meme should be funny and suitable for sharing on X (Twitter) to promote the coin.
 
-  Generate a meme based on the following topic: {{{topic}}}.
-  The meme should incorporate the SWIF icon (imagine a blue beanie wearing dog).
-  The meme should be formatted to be suitable for sharing on X (Twitter) and promote the coin.
+      Topic: {{{topic}}}
 
-  Return both the meme text and a base64 data URI for the generated image of the meme.
-`,
+      First, generate the meme text.
+      Then, create a very detailed prompt for an image generation model to create a visual representation of this meme. This prompt should describe the scene, characters, colors, and art style.
+    `,
 });
+
 
 const generateSolanaMemeFlow = ai.defineFlow(
   {
@@ -47,8 +50,21 @@ const generateSolanaMemeFlow = ai.defineFlow(
     inputSchema: GenerateSolanaMemeInputSchema,
     outputSchema: GenerateSolanaMemeOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  async (input) => {
+    const memeIdea = await memeGenerationPrompt(input);
+    const memeIdeaOutput = memeIdea.output!;
+
+    const { media } = await ai.generate({
+        model: 'googleai/gemini-2.0-flash-preview-image-generation',
+        prompt: memeIdeaOutput.memeImage,
+        config: {
+          responseModalities: ['TEXT', 'IMAGE'],
+        },
+    });
+
+    return {
+      memeText: memeIdeaOutput.memeText,
+      memeImage: media.url,
+    };
   }
 );
