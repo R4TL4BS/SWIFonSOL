@@ -66,6 +66,7 @@ const generateSolanaMemeFlow = ai.defineFlow(
         prompt: memeIdeaOutput.imagePrompt,
         config: {
           responseModalities: ['TEXT', 'IMAGE'],
+          aspectRatio: '1:1',
         },
     });
 
