@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Logo } from "@/components/icons";
-import { MemeGenerator } from "@/components/meme-generator";
 import { BackgroundAnimation } from "@/components/background-animation";
 import { Twitter, Send } from "lucide-react";
 import Link from 'next/link';
@@ -27,6 +26,7 @@ export default function Home() {
         
         <header className="w-full max-w-5xl mx-auto flex justify-between items-center py-4 z-10">
           <Logo className="h-16 w-16" />
+          {/* Placeholder for wallet connection */}
           <Button>
             Connect Wallet
           </Button>
@@ -41,10 +41,6 @@ export default function Home() {
             <p className="text-lg sm:text-xl md:text-2xl text-foreground/80">
               To bring humor, community, and unapologetic vibes to the Solana ecosystem.
             </p>
-          </section>
-
-          <section id="generator" className="w-full max-w-lg">
-            <MemeGenerator />
           </section>
 
           <Separator className="w-1/2 max-w-md my-4 bg-border/30" />
