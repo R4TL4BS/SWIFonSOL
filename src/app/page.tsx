@@ -14,13 +14,13 @@ export default function Home() {
       <BackgroundAnimation />
       <div className="relative flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 overflow-x-hidden">
         
-        <div className="absolute bottom-0 left-0 w-full h-1/3 md:h-1/2 -z-10">
+        <div className="absolute bottom-0 left-0 w-full h-1/2 md:h-2/3 -z-10">
           <Image
-            src="https://placehold.co/1200x400.png"
+            src="https://i.imgur.com/gV5XGUS.png"
             data-ai-hint="money pile"
             alt="Pile of money"
             fill
-            className="object-cover object-bottom opacity-50"
+            className="object-contain object-bottom"
           />
         </div>
         
