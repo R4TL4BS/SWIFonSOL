@@ -19,10 +19,8 @@ export default function Home() {
             src="https://placehold.co/1200x400.png"
             data-ai-hint="money pile"
             alt="Pile of money"
-            layout="fill"
-            objectFit="cover"
-            objectPosition="bottom"
-            className="opacity-50"
+            fill
+            className="object-cover object-bottom opacity-50"
           />
         </div>
         
