@@ -39,7 +39,7 @@ const memeGenerationPrompt = ai.definePrompt({
     prompt: `
       You are a creative assistant that generates meme text and a highly detailed image prompt.
       The meme must be about the provided topic and should be suitable for sharing on X (Twitter).
-      Crucially, the main character of the meme MUST ALWAYS be the SWIF mascot: a smiling poop emoji wearing cool black sunglasses and a blue and orange beanie.
+      Crucially, the main character of the meme MUST ALWAYS be the SWIF mascot: a smiling poop emoji 💩 wearing cool black sunglasses 🕶️ and a blue and orange beanie.
       Integrate this mascot into the user's topic in a funny and clever way.
 
       Topic: {{{topic}}}
