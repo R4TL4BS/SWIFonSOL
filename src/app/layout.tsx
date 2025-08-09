@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: 'SWIF Landing',
-  description: 'To bring humor, community, and unapologetic vibes to the Solana ecosystem.',
+  description: 'Why be a sheep, when you can be the shit!',
 };
 
 export default function RootLayout({

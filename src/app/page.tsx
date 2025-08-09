@@ -32,7 +32,7 @@ export default function Home() {
               Welcome to SWIF
             </h1>
             <p className="text-lg sm:text-xl md:text-2xl text-foreground/80">
-              To bring humor, community, and unapologetic vibes to the Solana ecosystem.
+              Why be a sheep, when you can be the shit!
             </p>
           </section>
 
