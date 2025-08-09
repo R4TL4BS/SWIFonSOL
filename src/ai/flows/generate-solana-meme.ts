@@ -38,13 +38,14 @@ const memeGenerationPrompt = ai.definePrompt({
     output: { schema: memeIdeaSchema },
     prompt: `
       You are a creative assistant that generates meme text and a highly detailed image prompt for a meme.
-      The meme should be about Solana and the topic provided. It should incorporate the SWIF icon (a blue beanie-wearing dog).
+      The meme should be about Solana and the topic provided.
+      The main character of the meme must be the SWIF icon, which is a cool dog wearing a blue beanie.
       The meme should be funny and suitable for sharing on X (Twitter) to promote the coin.
 
       Topic: {{{topic}}}
 
       First, generate the meme text.
-      Then, create a very detailed prompt for an image generation model to create a visual representation of this meme. This prompt should describe the scene, characters, colors, and art style.
+      Then, create a very detailed prompt for an image generation model to create a visual representation of this meme. This prompt should describe the scene, characters (especially the SWIF dog), colors, and art style.
     `,
 });
 
