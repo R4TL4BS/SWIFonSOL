@@ -31,8 +31,15 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent animate-gradient-x">
               Welcome to SWIF
             </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-foreground/80">
+            <p className="text-xl sm:text-2xl md:text-3xl text-foreground/80">
               Why be a sheep, when you can be the shit!
+            </p>
+          </section>
+          
+          <section className="w-full max-w-lg flex flex-col items-center gap-2">
+            <h2 className="text-2xl font-bold text-accent">Weekly Meme Contest</h2>
+            <p className="text-lg text-foreground/80">
+              Big airdrop reward for the best meme of the week!
             </p>
           </section>
 
