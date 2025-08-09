@@ -7,22 +7,13 @@ import { BackgroundAnimation } from "@/components/background-animation";
 import { Twitter, Send } from "lucide-react";
 import Link from 'next/link';
 import Image from "next/image";
+import { MemeGenerator } from "@/components/meme-generator";
 
 export default function Home() {
   return (
     <>
       <BackgroundAnimation />
       <div className="relative flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 overflow-x-hidden">
-        
-        <div className="absolute bottom-0 left-0 w-full h-1/2 md:h-2/3 -z-10">
-          <Image
-            src="/money-pile.png"
-            data-ai-hint="money pile"
-            alt="Pile of money"
-            fill
-            className="object-contain object-bottom"
-          />
-        </div>
         
         <header className="w-full max-w-5xl mx-auto flex justify-between items-center py-4 z-10">
           <Logo className="h-16 w-16" />
@@ -41,6 +32,10 @@ export default function Home() {
             <p className="text-lg sm:text-xl md:text-2xl text-foreground/80">
               To bring humor, community, and unapologetic vibes to the Solana ecosystem.
             </p>
+          </section>
+
+          <section id="generator" className="w-full max-w-lg">
+            <MemeGenerator />
           </section>
 
           <Separator className="w-1/2 max-w-md my-4 bg-border/30" />
