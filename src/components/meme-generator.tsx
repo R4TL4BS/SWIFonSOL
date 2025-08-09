@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Twitter, Download, Copy } from "lucide-react";
+import { Loader2, Twitter, Download } from "lucide-react";
 import Image from "next/image";
 
 const formSchema = z.object({
@@ -51,8 +51,33 @@ export function MemeGenerator() {
     }
   }
 
-  const shareOnX = () => {
-    if (!result) return;
+  const shareOnX = async () => {
+    if (!result?.memeImage) return;
+    
+    // 1. Copy image to clipboard
+    try {
+      const response = await fetch(result.memeImage);
+      const blob = await response.blob();
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          [blob.type]: blob,
+        }),
+      ]);
+      toast({
+        title: "Image Copied!",
+        description: "Now paste it into your tweet (Ctrl+V or Cmd+V).",
+      });
+    } catch (error) {
+      console.error('Failed to copy image: ', error);
+      toast({
+        variant: "destructive",
+        title: "Copy Failed",
+        description: "Couldn't copy image. Please use the download button instead.",
+      });
+      return; // Stop if copy fails
+    }
+
+    // 2. Open Twitter with pre-filled text
     const text = encodeURIComponent(result.memeText + " #DeFi #Crypto #ToTheMoon #SWIF #Solana #MemeCoin $SWIF");
     const url = `https://twitter.com/intent/tweet?text=${text}`;
     window.open(url, '_blank');
@@ -67,31 +92,6 @@ export function MemeGenerator() {
     link.click();
     document.body.removeChild(link);
   };
-  
-  const copyImage = async () => {
-    if (!result?.memeImage) return;
-    try {
-      const response = await fetch(result.memeImage);
-      const blob = await response.blob();
-      await navigator.clipboard.write([
-        new ClipboardItem({
-          [blob.type]: blob,
-        }),
-      ]);
-      toast({
-        title: "Image Copied!",
-        description: "You can now paste the image on X.",
-      });
-    } catch (error) {
-      console.error('Failed to copy image: ', error);
-      toast({
-        variant: "destructive",
-        title: "Copy Failed",
-        description: "Couldn't copy image to clipboard. Please use the download button instead.",
-      });
-    }
-  };
-
 
   return (
     <Card className="w-full max-w-lg bg-card/80 backdrop-blur-sm shadow-lg">
@@ -156,19 +156,13 @@ export function MemeGenerator() {
                     )}
                 </CardContent>
                 <CardFooter className="flex-col gap-2">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
-                      <Button onClick={copyImage} className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-colors">
-                          <Copy className="mr-2 h-4 w-4" />
-                          Copy Image
-                      </Button>
-                      <Button onClick={shareOnX} className="w-full bg-accent text-accent-foreground hover:bg-accent/90 transition-colors">
-                          <Twitter className="mr-2 h-4 w-4" />
-                          Share Text on X
-                      </Button>
-                    </div>
+                    <Button onClick={shareOnX} className="w-full bg-accent text-accent-foreground hover:bg-accent/90 transition-colors">
+                        <Twitter className="mr-2 h-4 w-4" />
+                        Share on X
+                    </Button>
                     <Button onClick={downloadImage} variant="outline" className="w-full">
                         <Download className="mr-2 h-4 w-4" />
-                        Download
+                        Download as Fallback
                     </Button>
                 </CardFooter>
             </Card>
