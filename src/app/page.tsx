@@ -68,13 +68,13 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="flex flex-col sm:flex-row justify-center items-center gap-4">
                   <Button asChild variant="outline" className="w-full sm:w-auto hover:bg-accent hover:text-accent-foreground transition-colors">
-                    <Link href="#" target="_blank">
+                    <Link href="https://x.com/SWIF_Token" target="_blank">
                       <Twitter className="mr-2" />
                       Twitter / X
                     </Link>
                   </Button>
                   <Button asChild variant="outline" className="w-full sm:w-auto hover:bg-accent hover:text-accent-foreground transition-colors">
-                    <Link href="#" target="_blank">
+                    <Link href="https://t.me/+EzHtGg18--YxZjI0" target="_blank">
                       <Send className="mr-2" />
                       Telegram
                     </Link>
