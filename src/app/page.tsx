@@ -14,10 +14,8 @@ export default function Home() {
       <BackgroundAnimation />
       <div className="relative flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 overflow-x-hidden">
         
-        <header className="w-full max-w-5xl mx-auto flex justify-end items-center py-4 z-10">
-          <Button>
-            Connect Wallet
-          </Button>
+        <header className="w-full max-w-5xl mx-auto flex justify-end items-center py-4 z-10 h-14">
+          {/* Connect Wallet button removed */}
         </header>
 
         <main className="flex-grow w-full flex flex-col items-center justify-center gap-12 md:gap-16 lg:gap-20 text-center py-12 z-10">
