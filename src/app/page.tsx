@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -16,7 +17,7 @@ export default function Home() {
         
         <div className="absolute bottom-0 left-0 w-full h-1/2 md:h-2/3 -z-10">
           <Image
-            src="https://i.imgur.com/gV5XGUS.png"
+            src="https://placehold.co/1200x800.png"
             data-ai-hint="money pile"
             alt="Pile of money"
             fill
