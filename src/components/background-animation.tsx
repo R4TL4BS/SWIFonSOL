@@ -21,7 +21,7 @@ export function BackgroundAnimation() {
         id: i,
         x: Math.random() * 100,
         y: Math.random() * -100,
-        speed: 1 + Math.random() * 2,
+        speed: 0.5 + Math.random() * 1,
         size: 1 + Math.random() * 1.5,
       });
     }
