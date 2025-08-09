@@ -2,7 +2,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Logo } from "@/components/icons";
 import { BackgroundAnimation } from "@/components/background-animation";
 import { Twitter, Send } from "lucide-react";
 import Link from 'next/link';
@@ -15,8 +14,7 @@ export default function Home() {
       <BackgroundAnimation />
       <div className="relative flex flex-col items-center min-h-screen p-4 sm:p-6 md:p-8 overflow-x-hidden">
         
-        <header className="w-full max-w-5xl mx-auto flex justify-between items-center py-4 z-10">
-          <Logo className="h-16 w-16" />
+        <header className="w-full max-w-5xl mx-auto flex justify-end items-center py-4 z-10">
           {/* Placeholder for wallet connection */}
           <Button>
             Connect Wallet

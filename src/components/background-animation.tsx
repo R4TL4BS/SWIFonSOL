@@ -59,7 +59,7 @@ export function BackgroundAnimation() {
           }
           
           const newY = emoji.y + emoji.speed;
-          const newOpacity = Math.min(1, emoji.opacity + 0.05);
+          const newOpacity = Math.min(1, emoji.opacity + 0.01); // Slower fade in
           
           return { ...emoji, y: newY, opacity: newOpacity };
         }).filter(Boolean) as Emoji[]
