@@ -148,8 +148,8 @@ export function MemeGenerator() {
                             <Image
                             src={result.memeImage}
                             alt="Generated Meme"
-                            layout="fill"
-                            objectFit="contain"
+                            fill={true}
+                            style={{objectFit: 'contain'}}
                             className="rounded-md"
                             />
                         </div>
