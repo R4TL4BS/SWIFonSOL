@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 interface Emoji {
   id: number;
@@ -14,37 +14,34 @@ interface Emoji {
 }
 
 const MAX_EMOJIS = 200;
-const EMOJI_GENERATION_INTERVAL = 150; // ms, faster generation
-const COLLISION_RADIUS_VW = 2.5; // vw
+const EMOJI_GENERATION_INTERVAL = 100; // ms
+const COLLISION_RADIUS_VW = 2.0; // vw, smaller radius for more precise stacking
 
 export function BackgroundAnimation() {
   const [emojis, setEmojis] = useState<Emoji[]>([]);
+  const animationFrameId = useRef<number>();
 
   const addEmoji = useCallback(() => {
     setEmojis(prevEmojis => {
-      // Remove the oldest landed emoji if we've hit the cap
+      // Clean up old emojis if we hit the cap
       if (prevEmojis.length >= MAX_EMOJIS) {
-        const oldestLandedIndex = prevEmojis.findIndex(e => e.landed);
-        if (oldestLandedIndex !== -1) {
-          const newEmojis = [...prevEmojis];
-          newEmojis.splice(oldestLandedIndex, 1);
-          return newEmojis;
-        }
+        // Find the oldest one (first in the array) and remove it.
+        // This prevents the pile from growing indefinitely and causing performance issues.
+         const newEmojis = prevEmojis.slice(1);
+         return newEmojis;
       }
-      
-      // Skew distribution towards the center but allow for wider spread
-      const randomFactor = Math.random() < 0.75 ? Math.random() : 1;
-      const xPosition = 50 + (Math.random() - 0.5) * 60 * randomFactor;
 
+      // Most icons fall in the center, but some spread to the sides.
+      const xPosition = 50 + (Math.random() - 0.5) * (Math.random() * 80);
 
       const newEmoji: Emoji = {
         id: Date.now() + Math.random(),
         x: xPosition,
         y: -10, // Start from top
-        speed: 0.1 + Math.random() * 0.15,
-        size: 1.5 + Math.random() * 1.5,
+        speed: 0.1 + Math.random() * 0.2, // Slightly varied speed
+        size: 1.5 + Math.random() * 1.5, // rem
         landed: false,
-        rotation: Math.random() * 90 - 45,
+        rotation: Math.random() * 60 - 30, // Random rotation when landed
       };
       return [...prevEmojis, newEmoji];
     });
@@ -57,39 +54,37 @@ export function BackgroundAnimation() {
   }, [addEmoji]);
 
   useEffect(() => {
-    let animationFrameId: number;
-
     const animate = () => {
       setEmojis(prevEmojis => {
         const landedEmojis = prevEmojis.filter(e => e.landed);
+        const windowHeight = window.innerHeight;
 
         return prevEmojis.map(emoji => {
           if (emoji.landed) {
             return emoji;
           }
 
-          const newY = emoji.y + emoji.speed;
-          
-          const emojiHeightRem = emoji.size;
-          const emojiHeightPx = emojiHeightRem * 16;
-          // The floor position in vh units, taking the emoji's own height into account
-          const floorPositionVh = 100 - (emojiHeightPx / window.innerHeight * 100);
+          let newY = emoji.y + emoji.speed;
 
-          // Check for collision with landed emojis directly below
-          const landedBelow = landedEmojis
-            .filter(landedEmoji => Math.abs(landedEmoji.x - emoji.x) < COLLISION_RADIUS_VW)
-            .sort((a, b) => b.y - a.y); // Sort to get the highest one first
+          const emojiHeightPx = emoji.size * 16;
+          // Floor position in vh units, accounting for emoji size
+          const floorPositionVh = 100 - (emojiHeightPx / windowHeight * 100);
 
           let landingSurfaceVh = floorPositionVh;
+
+          // Find the highest landed emoji directly below the current one
+          const landedBelow = landedEmojis
+            .filter(landedEmoji => Math.abs(landedEmoji.x - emoji.x) < COLLISION_RADIUS_VW)
+            .sort((a, b) => a.y - b.y); // Sort to find the one with the smallest y (highest on screen)
+
           if (landedBelow.length > 0) {
             const topLandedEmoji = landedBelow[0];
-            // The surface is the top of the emoji below.
-            // Since y is the top of the emoji, this is simply its y coordinate.
-             const topLandedEmojiHeightVh = (topLandedEmoji.size * 16) / window.innerHeight * 100;
-             landingSurfaceVh = topLandedEmoji.y - topLandedEmojiHeightVh / 2;
+            const topLandedEmojiHeightVh = (topLandedEmoji.size * 16) / windowHeight * 100;
+            // The new surface is the top of the landed emoji.
+            landingSurfaceVh = topLandedEmoji.y - topLandedEmojiHeightVh * 0.5;
           }
 
-          // If the new position is at or below the landing surface, mark it as landed
+          // If the new position is at or below the landing surface, mark as landed
           if (newY >= landingSurfaceVh) {
             return { ...emoji, y: landingSurfaceVh, landed: true };
           }
@@ -97,13 +92,15 @@ export function BackgroundAnimation() {
           return { ...emoji, y: newY };
         });
       });
-      animationFrameId = requestAnimationFrame(animate);
+      animationFrameId.current = requestAnimationFrame(animate);
     };
 
-    animationFrameId = requestAnimationFrame(animate);
+    animationFrameId.current = requestAnimationFrame(animate);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if(animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
     };
   }, []);
 
@@ -122,10 +119,8 @@ export function BackgroundAnimation() {
             top: `${emoji.y}vh`,
             fontSize: `${emoji.size}rem`,
             userSelect: 'none',
-            opacity: 0.9,
-            transform: `translate(-50%, -50%) ${emoji.landed ? `rotate(${emoji.rotation}deg)` : 'rotate(0deg)'}`,
-            transition: 'transform 0.5s ease-out, top 0.1s linear',
-            willChange: 'transform, top',
+            transform: `translate(-50%, -50%) rotate(${emoji.landed ? emoji.rotation : 0}deg)`,
+            transition: 'transform 0.5s ease-out',
           }}
         >
           💵
